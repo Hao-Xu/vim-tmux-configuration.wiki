@@ -72,3 +72,25 @@ valgrind --tool=callgrind ./main.x
 kcachegrind callgrind.out.* 
 ```
 
+4. Trace tool: uftrace and Flame Graphs
+
+```bash
+sudo apt install uftrace
+gcc -pg main.c 
+uftrace record a.out
+uftrace dump --chrome > uftrace-dump-chrome.json
+```
+
+Open chrome, and enter 'chrome://tracing', then load uftrace-dump-chrome.json.
+
+To generate flame graphs, change directory to FlameGraph
+
+```bash
+cp -rf /pathto/uftrace.data ./
+uftrace dump --flame-graph | ./flamegraph.pl > uftrace.svg
+```
+Open uftrace.svg in web browser.
+
+ 
+
+
